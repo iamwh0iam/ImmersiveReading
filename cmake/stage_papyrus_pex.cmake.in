@@ -1,0 +1,13 @@
+set(_PAPYRUS_PEX_DIR "@PAPYRUS_PEX_DIR@")
+set(_PAPYRUS_PEX_DST "@PAPYRUS_PEX_DST@")
+
+if(EXISTS "${_PAPYRUS_PEX_DIR}")
+    message(STATUS "Staging Papyrus PEX from '${_PAPYRUS_PEX_DIR}' -> '${_PAPYRUS_PEX_DST}'")
+    file(MAKE_DIRECTORY "${_PAPYRUS_PEX_DST}")
+    file(GLOB _PEX_FILES RELATIVE "${_PAPYRUS_PEX_DIR}" "${_PAPYRUS_PEX_DIR}/*.pex")
+    foreach(_pex IN LISTS _PEX_FILES)
+        configure_file("${_PAPYRUS_PEX_DIR}/${_pex}" "${_PAPYRUS_PEX_DST}/${_pex}" COPYONLY)
+    endforeach()
+else()
+    message(STATUS "Papyrus PEX dir not found: ${_PAPYRUS_PEX_DIR}")
+endif()
